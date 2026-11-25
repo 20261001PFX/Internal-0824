@@ -22,6 +22,8 @@
 
   Blog      saves to the "posts" table; the public site reads it live.
   Website   saves to "site_content"; Publish rebuilds poweredbypfx.com.
+  Forms     files in the private "forms" bucket; clients and checklists
+            in "clients" and "client_forms" (supabase/forms.sql).
 -->
 <style>
   :root{
@@ -199,6 +201,41 @@
     .canvas{padding:16px;}
     .title-input{font-size:24px;}
   }
+  /* ---------- forms ---------- */
+  .fm-new{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; max-width:900px;}
+  .fm-new .input{flex:1 1 220px; width:auto;}
+  .fm-note{max-width:900px; margin:0 0 16px;}
+  .fm-list{border:1.5px solid var(--line); border-radius:16px; overflow:hidden; max-width:900px; margin-bottom:18px;}
+  .fm-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 16px; align-items:center; padding:14px 18px; border-top:1px solid var(--line);}
+  .fm-row:first-child{border-top:none;}
+  .fm-row h3{font-size:15px; font-weight:600; line-height:1.35; margin-bottom:4px;}
+  .fm-row .meta{font-size:12.5px; color:var(--faint); display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .fm-row.skipped{background:var(--panel);}
+  .fm-row.skipped h3{color:var(--faint); text-decoration:line-through;}
+  .fm-bar{display:inline-block; width:120px; height:6px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .fm-bar i{display:block; height:100%; background:var(--green);}
+  .pill.ext{background:rgba(29,78,216,.1); color:#1d4ed8;}
+  .pill.int{background:var(--panel); color:var(--muted); border:1px solid var(--line);}
+  .fm-tick{display:flex; flex-direction:column; font-size:13.5px; cursor:pointer; min-width:86px;}
+  .fm-tick span{display:flex; align-items:center; gap:7px; font-weight:600;}
+  .fm-tick input{width:18px; height:18px; accent-color:var(--green); cursor:pointer;}
+  .fm-tick small{font-size:11.5px; color:var(--faint); margin-left:25px; white-space:nowrap;}
+  .fm-stage{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:22px 0 10px;}
+  .fm-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; max-width:900px; margin:6px 0 4px;}
+  .fm-head h2{font-size:22px; font-weight:700;}
+  .fm-head p{color:var(--muted); font-size:14px;}
+  .fm-back{margin-left:-12px;}
+  .fm-more{margin-top:-6px;}
+  .fm-tools{display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; max-width:900px; margin-bottom:8px;}
+  .fm-tools .field{flex:1 1 280px; margin-bottom:10px;}
+  .fm-tools > .btn{margin-top:24px;}
+  .fm-panel{border:1.5px solid var(--line); border-radius:16px; padding:18px; max-width:900px; margin-bottom:18px; background:var(--panel);}
+  .fm-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
+  .fm-edit{grid-template-columns:2fr 1fr 1fr auto; align-items:end; background:var(--panel);}
+  .fm-edit .field{margin-bottom:0;}
+  @media (max-width:760px){
+    .fm-row, .fm-grid, .fm-edit{grid-template-columns:1fr;}
+  }
 #fBody img { cursor: pointer; }
 #fBody img[alt=""], #fBody img:not([alt]) { outline: 2px dashed #C00022; outline-offset: 2px; }
 </style>
@@ -210,7 +247,7 @@
   <form class="login-card" id="loginForm">
     <img src="assets/pfx-dark.png" alt="PFX">
     <h1>Sign in</h1>
-    <p>PFX internal tools: blog and website editing.</p>
+    <p>PFX internal tools: blog, website and forms.</p>
     <div class="field">
       <label for="loginEmail">Email</label>
       <input type="email" id="loginEmail" autocomplete="username" required>
@@ -230,6 +267,7 @@
     <div class="brand"><img src="assets/pfx-light.png" alt="PFX"><span>Internal</span></div>
     <button class="nav-item active" data-section="blog">Blog</button>
     <button class="nav-item" data-section="website">Website</button>
+    <button class="nav-item" data-section="forms">Forms</button>
     <div class="spacer"></div>
     <div class="who" id="whoAmI"></div>
     <button class="nav-item signout" id="signOutBtn">Sign out</button>
@@ -382,6 +420,9 @@
       <div id="wsForm"><div class="empty">Loading…</div></div>
     </section>
 
+    <!-- ----- FORMS ----- -->
+    <section data-view="forms" hidden><div id="formsRoot"></div></section>
+
   </main>
 </div>
 
@@ -467,6 +508,7 @@
     document.querySelectorAll('main > section').forEach(function (s) { s.hidden = s.dataset.view !== name; });
     if (name === 'blog') { $('blogEditor').hidden = true; $('blogList').hidden = false; loadPosts(); }
     if (name === 'website') window.PFXWebsite.open();
+    if (name === 'forms') window.PFXForms.open();
   }
   document.querySelectorAll('.nav-item[data-section]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -897,5 +939,6 @@
 })();
 </script>
 <script src="website.js"></script>
+<script src="forms.js"></script>
 </body>
 </html>
