@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.poweredbypfx.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://rhzhdtlmzogkfcgocdqk.supabase.co wss://rhzhdtlmzogkfcgocdqk.supabase.co https://www.poweredbypfx.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.poweredbypfx.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://rhzhdtlmzogkfcgocdqk.supabase.co wss://rhzhdtlmzogkfcgocdqk.supabase.co https://www.poweredbypfx.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>PFX Internal</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -22,8 +22,8 @@
 
   Blog      saves to the "posts" table; the public site reads it live.
   Website   saves to "site_content"; Publish rebuilds poweredbypfx.com.
-  Forms     files in the private "forms" bucket; clients and checklists
-            in "clients" and "client_forms" (supabase/forms.sql).
+  Forms     files in the private "forms" bucket, listed in "form_templates"
+            (supabase/forms.sql).
 -->
 <style>
   :root{
@@ -220,7 +220,6 @@
   .fm-tick span{display:flex; align-items:center; gap:7px; font-weight:600;}
   .fm-tick input{width:18px; height:18px; accent-color:var(--green); cursor:pointer;}
   .fm-tick small{font-size:11.5px; color:var(--faint); margin-left:25px; white-space:nowrap;}
-  .fm-stage{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:22px 0 10px;}
   .fm-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; max-width:900px; margin:6px 0 4px;}
   .fm-head h2{font-size:22px; font-weight:700;}
   .fm-head p{color:var(--muted); font-size:14px;}
@@ -231,11 +230,32 @@
   .fm-tools > .btn{margin-top:24px;}
   .fm-panel{border:1.5px solid var(--line); border-radius:16px; padding:18px; max-width:900px; margin-bottom:18px; background:var(--panel);}
   .fm-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
-  .fm-edit{grid-template-columns:2fr 1fr 1fr auto; align-items:end; background:var(--panel);}
-  .fm-edit .field{margin-bottom:0;}
+  .fm-eyebrow{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin:26px 0 12px;}
+  .fm-none{color:var(--faint); font-size:14px; max-width:1100px; padding:18px 0;}
+  .fm-cards{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; max-width:1100px;}
+  .fm-card{border:1.5px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; display:flex; flex-direction:column;}
+  .fm-thumb{display:block; position:relative; width:100%; aspect-ratio:8.5/11; padding:0; border:none; border-bottom:1px solid var(--line); background:var(--panel); cursor:zoom-in; overflow:hidden;}
+  .fm-thumb img{display:block; width:100%; height:100%; object-fit:cover; object-position:top;}
+  .fm-thumb span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--faint); font-size:13px; font-weight:600;}
+  .fm-card-body{padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .fm-card h3{font-size:15px; font-weight:600; line-height:1.3;}
+  .fm-card .field{margin-bottom:0;}
+  .fm-card-more{display:flex; gap:12px; flex-wrap:wrap; margin-top:auto;}
+  .fm-card-more .link-btn{font-size:12.5px; color:var(--muted); background:none; border:none; cursor:pointer; padding:0;}
+  .fm-card-more .link-btn:hover{color:var(--ink);}
+  .fm-card-more .link-btn.danger{color:var(--red);}
+  .fm-pv{max-width:940px;}
+  .fm-ask .pv-card{max-width:440px; align-self:center;}
+  .fm-ask h2{font-size:18px; margin-bottom:16px;}
+  .fm-opt{font-weight:400; color:var(--faint);}
+  .fm-ask .hint{word-break:break-word;}
+  .fm-pages canvas{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; margin-bottom:14px;}
+  @media (max-width:1300px){ .fm-cards{grid-template-columns:repeat(3, minmax(0,1fr));} }
+  @media (max-width:1000px){ .fm-cards{grid-template-columns:repeat(2, minmax(0,1fr));} }
   @media (max-width:760px){
-    .fm-row, .fm-grid, .fm-edit{grid-template-columns:1fr;}
+    .fm-row, .fm-grid{grid-template-columns:1fr;}
   }
+  @media (max-width:480px){ .fm-cards{grid-template-columns:1fr;} }
 #fBody img { cursor: pointer; }
 #fBody img[alt=""], #fBody img:not([alt]) { outline: 2px dashed #C00022; outline-offset: 2px; }
 </style>
