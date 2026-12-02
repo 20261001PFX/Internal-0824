@@ -139,7 +139,8 @@
   .body li{margin-bottom:4px;}
   .body blockquote{border-left:3px solid var(--red); padding-left:14px; color:var(--muted); margin:0 0 14px;}
   .body a{color:var(--red);}
-  .body img{max-width:100%; border-radius:var(--radius); margin:12px 0; display:block;}
+  .body img{width:100%; max-width:100%; height:auto; border-radius:var(--radius); margin:12px 0; display:block;}
+  .pv-card .body img{width:100%; height:auto; display:block; border-radius:12px; margin:16px 0;}
   .panel{border:1.5px solid var(--line); border-radius:16px; padding:20px; position:sticky; top:16px;}
   .panel h2{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;}
   .panel .btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;}
@@ -777,11 +778,32 @@
   });
   $('imgBtn').addEventListener('mousedown', function (e) { e.preventDefault(); });
   $('imgBtn').addEventListener('click', function () { keepSelection(); $('bodyImgInput').click(); });
+  // Images in a post fill the article's text column on the website, so each one is
+  // resized to the same width on upload (twice the column, to stay sharp on retina
+  // screens). The height follows the image's own shape. GIFs are left as they are.
+  var BODY_IMG_WIDTH = 1400;
+  function fitWidth(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (bmp) {
+      var w = BODY_IMG_WIDTH, h = Math.round(bmp.height * w / bmp.width);
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) bmp.close();
+      function encode(type, q) { return new Promise(function (res) { c.toBlob(res, type, q); }); }
+      return encode('image/webp', 0.86).then(function (b) {
+        return b && b.type === 'image/webp' ? b : encode(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.88);
+      }).then(function (b) {
+        if (!b) return file;
+        var ext = b.type.split('/')[1].replace('jpeg', 'jpg');
+        return new File([b], file.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: b.type });
+      });
+    }).catch(function () { return file; });
+  }
   $('bodyImgInput').addEventListener('change', function () {
     var file = this.files[0]; this.value = '';
     if (!file) return;
     toast('Uploading image…');
-    uploadImage(file, 'body').then(function (url) {
+    fitWidth(file).then(function (fitted) { return uploadImage(fitted, 'body'); }).then(function (url) {
       var alt = prompt(ALT_PROMPT, '') || '';
       restoreSelection();
       document.execCommand('insertHTML', false, '<img src="' + esc(url) + '" alt="' + esc(alt.trim()) + '">');
