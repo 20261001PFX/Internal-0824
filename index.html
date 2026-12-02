@@ -268,7 +268,7 @@
   <form class="login-card" id="loginForm">
     <img src="assets/pfx-dark.png" alt="PFX">
     <h1>Sign in</h1>
-    <p>PFX internal tools: blog, website and forms.</p>
+    <p>PFX internal tools: blog, website, FAQs and forms.</p>
     <div class="field">
       <label for="loginEmail">Email</label>
       <input type="email" id="loginEmail" autocomplete="username" required>
@@ -288,6 +288,7 @@
     <div class="brand"><img src="assets/pfx-light.png" alt="PFX"><span>Internal</span></div>
     <button class="nav-item active" data-section="blog">Blog</button>
     <button class="nav-item" data-section="website">Website</button>
+    <button class="nav-item" data-section="website" data-page="faq">FAQs</button>
     <button class="nav-item" data-section="forms">Forms</button>
     <div class="spacer"></div>
     <div class="who" id="whoAmI"></div>
@@ -425,7 +426,7 @@
     <section data-view="website" hidden>
       <div class="page-top">
         <div>
-          <h1>Website</h1>
+          <h1 id="wsTitle">Website</h1>
           <p id="wsStatus">Edit the text and links on poweredbypfx.com.</p>
         </div>
         <div class="actions">
@@ -524,17 +525,17 @@
   });
 
   /* ================= SECTIONS ================= */
-  function showSection(name) {
-    document.querySelectorAll('.nav-item[data-section]').forEach(function (b) { b.classList.toggle('active', b.dataset.section === name); });
+  function showSection(name, page) {
+    document.querySelectorAll('.nav-item[data-section]').forEach(function (b) { b.classList.toggle('active', b.dataset.section === name && (b.dataset.page || '') === (page || '')); });
     document.querySelectorAll('main > section').forEach(function (s) { s.hidden = s.dataset.view !== name; });
     if (name === 'blog') { $('blogEditor').hidden = true; $('blogList').hidden = false; loadPosts(); }
-    if (name === 'website') window.PFXWebsite.open();
+    if (name === 'website') window.PFXWebsite.open(page);
     if (name === 'forms') window.PFXForms.open();
   }
   document.querySelectorAll('.nav-item[data-section]').forEach(function (b) {
     b.addEventListener('click', function () {
       if ((dirty || window.PFXWebsite.dirty()) && !confirm('You have unsaved changes. Leave anyway?')) return;
-      dirty = false; window.PFXWebsite.reset(); showSection(b.dataset.section);
+      dirty = false; window.PFXWebsite.reset(); showSection(b.dataset.section, b.dataset.page);
     });
   });
 

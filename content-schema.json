@@ -185,7 +185,7 @@
      "max": 48,
      "key": "indoor.title",
      "type": "text",
-     "default": "Bring Your Pizzeria Into Any Space."
+     "default": "Bring Your Pizzeria Into Any Space"
     },
     {
      "label": "Indoor kiosk section: Badge",
@@ -206,7 +206,7 @@
      "max": 48,
      "key": "atm.title",
      "type": "text",
-     "default": "A Pizzeria in a Fraction of the Space."
+     "default": "A Pizzeria in a Fraction of the Space"
     },
     {
      "label": "ATM kiosk section: Badge",
@@ -242,67 +242,6 @@
      "key": "faq.sub",
      "type": "text",
      "default": "Read Through Some of Our Frequently Asked Questions"
-    },
-    {
-     "label": "FAQs: Questions",
-     "max": null,
-     "key": "faq.items",
-     "type": "list",
-     "fixed": false,
-     "fields": [
-      {
-       "key": "q",
-       "label": "Question",
-       "type": "text",
-       "max": 90
-      },
-      {
-       "key": "a",
-       "label": "Answer",
-       "type": "rich",
-       "max": null
-      }
-     ],
-     "min": 1,
-     "maxItems": null,
-     "default": [
-      {
-       "q": "What is PFX?",
-       "a": "PFX is a white-label pizza vending platform — automated kiosks that let operators, regional chains, and franchisors sell their own recipes under their own brand, 24/7, without the overhead of a traditional storefront."
-      },
-      {
-       "q": "How Do PFX Kiosks Work?",
-       "a": "Fresh pizzas are prepped and loaded into the kiosk, which stores, bakes, and dispenses each order on demand through a self-serve touchscreen and payment terminal — typically ready in under 5 minutes."
-      },
-      {
-       "q": "How Does PFX Ensure Pizza Quality?",
-       "a": "Because you supply your own dough, sauce, cheese, and toppings, every pizza reflects your own recipes and standards. Each kiosk is also temperature- and freshness-monitored to keep ingredients within safe, high-quality ranges."
-      },
-      {
-       "q": "How Are The Kiosks Cleaned And Maintained?",
-       "a": "Operators handle routine daily cleaning and restocking, while PFX backs every kiosk with a 1-year parts & labor warranty, remote monitoring, and a 24/7 technical support helpline."
-      },
-      {
-       "q": "Is The Inside Of The Machine Clean?",
-       "a": "Pizzas never come into contact with the inside of the machine during loading, baking, or serving—they’re baked directly in the box they arrive in. Our units are NAMA approved for sanitary food vending, and both the interior and exterior of every PizzaForno machine are cleaned regularly."
-      },
-      {
-       "q": "How Does The Machine Keep Pizzas Fresh?",
-       "a": "Once a pizza is inserted into the machine, an automated system tracks the ‘best before’ dates of all pizzas to ensure food quality and safety. Using a first-in, first-out approach, it prioritizes freshness and automatically removes any pizzas past their shelf life from the available inventory, ensuring customers receive only fresh products."
-      },
-      {
-       "q": "What is the ROI On These Kiosks?",
-       "a": "Returns vary by location, foot traffic, and pricing — use our [ROI Calculator](/roicalculator) to model projected earnings, payback period, and lifetime ROI for your specific setup."
-      },
-      {
-       "q": "How Long Does It Take To Fulfil An Order?",
-       "a": "As each kiosk is custom-built to order, the minimum lead time for fulfilment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery."
-      },
-      {
-       "q": "PFX or PizzaForno?",
-       "a": "PFX is the white-label automation platform and hardware, powered by PizzaForno's technology. PizzaForno is the original consumer-facing brand; PFX lets you run the same technology entirely under your own brand."
-      }
-     ]
     }
    ]
   },
@@ -2217,6 +2156,221 @@
        "a": "70 pizzas",
        "b": "70 pizzas",
        "c": "70 pizzas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "faq",
+   "title": "FAQs",
+   "path": "/faq",
+   "entries": [
+    {
+     "label": "Category descriptions: General",
+     "max": 120,
+     "key": "faq.desc.general",
+     "type": "text",
+     "default": "What PFX is, how the kiosks work and what goes into every pizza."
+    },
+    {
+     "label": "Category descriptions: Getting Started",
+     "max": 120,
+     "key": "faq.desc.getting-started",
+     "type": "text",
+     "default": "ROI, finding a location, onboarding and permits: what to know before you launch."
+    },
+    {
+     "label": "Category descriptions: Operational Questions",
+     "max": 120,
+     "key": "faq.desc.operations",
+     "type": "text",
+     "default": "Cleaning, maintenance, freshness and the support you get once your kiosk is running."
+    },
+    {
+     "label": "Category descriptions: Exploring PizzaForno",
+     "max": 120,
+     "key": "faq.desc.pizzaforno",
+     "type": "text",
+     "default": "Running an established brand versus your own white label, and how to choose."
+    },
+    {
+     "label": "General (also shown on the home page)",
+     "max": null,
+     "key": "faq.general",
+     "type": "list",
+     "fixed": false,
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "max": 100
+      },
+      {
+       "key": "a",
+       "label": "Answer",
+       "type": "paras",
+       "max": null
+      }
+     ],
+     "min": 1,
+     "maxItems": null,
+     "default": [
+      {
+       "q": "What is PFX?",
+       "a": "PFX is a white-label pizza vending platform — automated kiosks that let operators, regional chains, and franchisors sell their own recipes under their own brand, 24/7, without the overhead of a traditional storefront."
+      },
+      {
+       "q": "How do PFX kiosks work?",
+       "a": "Fresh pizzas are prepped and loaded into the kiosk, which stores, bakes, and dispenses each order on demand through a self-serve touchscreen and payment terminal — typically ready in under 5 minutes."
+      },
+      {
+       "q": "PFX or PizzaForno?",
+       "a": "Both run on the same proven kiosk technology. The difference is whose brand is on the kiosk.\n\nWith PizzaForno, you join an established brand that customers already know. You can buy your pizzas from us and build on a name that already has a following.\n\nWith PFX, the brand is yours. Bring your own recipes, or source your pizzas from us or any supplier you choose. Either way, you keep full control of your brand, your menu and your pricing.\n\n[Explore PizzaForno](https://pizzaforno.com/)"
+      },
+      {
+       "q": "How does PFX ensure pizza quality?",
+       "a": "Because you supply your own dough, sauce, cheese, and toppings, every pizza reflects your own recipes and standards. Each kiosk is also temperature- and freshness-monitored to keep ingredients within safe, high-quality ranges."
+      },
+      {
+       "q": "How long does it take to fulfill an order?",
+       "a": "As each kiosk is custom-built to order, the minimum lead time for fulfilment is approximately 3 weeks. This allows us the time needed to manufacture and prepare your kiosk before delivery."
+      }
+     ]
+    },
+    {
+     "label": "Getting Started",
+     "max": null,
+     "key": "faq.start",
+     "type": "list",
+     "fixed": false,
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "max": 100
+      },
+      {
+       "key": "a",
+       "label": "Answer",
+       "type": "paras",
+       "max": null
+      }
+     ],
+     "min": 1,
+     "maxItems": null,
+     "default": [
+      {
+       "q": "What's the ROI on a PFX kiosk?",
+       "a": "The return on investment (ROI) for a PFX unit depends on several factors. These include the cost of the site—whether you own the property or need to lease space, the electricity costs in your area, which average around $100 per month, and the volume of pizzas sold. Additionally, the purchase price of the machine is lower for multi-unit owners, providing further financial benefits. However, the most critical factor in determining profitability is the location of your unit. Prime locations can consistently sell between 30 to 100 pizzas per day, significantly influencing the ROI. After our initial call, we will provide you with an ROI modeling document. This tool will help you project the potential return on investment for your specific market."
+      },
+      {
+       "q": "What is the ROI on these kiosks?",
+       "a": "Returns vary by location, foot traffic, and pricing — use our [ROI Calculator](/roicalculator) to model projected earnings, payback period, and lifetime ROI for your specific setup."
+      },
+      {
+       "q": "Do you help us find locations?",
+       "a": "Over the past five years, we have explored and evaluated numerous market segments and locations across North America, gaining valuable insights into which areas yield the best performance. We offer a comprehensive location guide that provides detailed information on which locations to target for optimal results. While we are here to support and guide you in identifying prime locations for your PFX machines, the responsibility of securing the locations ultimately falls to the licensee."
+      },
+      {
+       "q": "What is the onboarding process?",
+       "a": "The onboarding process for new PFX licensees is designed to ensure a smooth transition into our network. Here's a step-by-step breakdown:\n\n1. Meet Qualifications: The process begins with a review of your application to ensure you meet PFX's licensing qualifications.\n\n2. Deposit Submission: Once qualified, you will submit the required deposit to officially commence your licensing journey.\n\n3. Machine Construction: Following the deposit, we start the construction and preparation of your machine(s). This phase typically takes about 8–12 weeks. Under the right circumstances we can try to expedite it, so just talk to us.\n\n4. Location Selection: Concurrently, you will be responsible for finding and securing a suitable location(s) for the PFX machine(s).\n\n5. Installation and Setup: Our team provides comprehensive support during the installation and setup of the machines at your chosen location(s), ensuring everything is operationally ready.\n\n6. Training: Our operations team offers thorough training on how to operate, stock, and maintain the machine. Additionally, our marketing team provides training, guidance, and marketing assets to help you effectively promote your location(s) within your local area.\n\nThis structured approach ensures that you are well-equipped to successfully launch and manage your PFX operations."
+      },
+      {
+       "q": "How do we comply with health regulations and permits?",
+       "a": "PFX machines are classified as vending machines, which simplifies the health regulation and permitting process. The pizzas remain enclosed within the machine at all times, enhancing compliance ease. We can also connect you with a third-party provider who can handle all permitting requirements.\n\nBoth our team and the machines themselves have undergone a rigorous process to obtain NAMA certification and UL approval. These certifications ensure that our licensees are equipped to serve fresh, high-quality pizzas that meet stringent health and safety standards, providing peace of mind and reliability in operations."
+      }
+     ]
+    },
+    {
+     "label": "Operational Questions",
+     "max": null,
+     "key": "faq.ops",
+     "type": "list",
+     "fixed": false,
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "max": 100
+      },
+      {
+       "key": "a",
+       "label": "Answer",
+       "type": "paras",
+       "max": null
+      }
+     ],
+     "min": 1,
+     "maxItems": null,
+     "default": [
+      {
+       "q": "How are the kiosks cleaned and maintained?",
+       "a": "Operators handle routine daily cleaning and restocking, while PFX backs every kiosk with a 1-year parts & labor warranty, remote monitoring, and a 24/7 technical support helpline."
+      },
+      {
+       "q": "Is the inside of the machine clean?",
+       "a": "Pizzas never come into contact with the inside of the machine during loading, baking, or serving—they’re baked directly in the box they arrive in. Our units are NAMA approved for sanitary food vending, and both the interior and exterior of every PizzaForno machine are cleaned regularly."
+      },
+      {
+       "q": "How is the machine maintained?",
+       "a": "The maintenance of the machine is the responsibility of the licensee. Since the pizzas are cooked internally, the inside of the machine remains remarkably clean, minimizing the need for frequent upkeep. The primary responsibility for the licensee is to ensure the machine is regularly stocked with pizzas; it can hold up to 70 pizzas at a time, so the frequency of restocking will depend on sales volume. Aside from occasionally wiping down the machine, it requires minimal maintenance due to its fully automated design."
+      },
+      {
+       "q": "How does the machine keep pizzas fresh?",
+       "a": "Once a pizza is inserted into the machine, an automated system tracks the ‘best before’ dates of all pizzas to ensure food quality and safety. Using a first-in, first-out approach, it prioritizes freshness and automatically removes any pizzas past their shelf life from the available inventory, ensuring customers receive only fresh products."
+      },
+      {
+       "q": "What support does PFX provide?",
+       "a": "Our commitment to supporting our licensees begins from the moment of onboarding and extends throughout daily operations. Once a location is secured, our operations team assists with installation, setup, and provides comprehensive training. The team also maintains 24/7 remote access to your machine to provide immediate support when needed. With a 99% uptime rate, our machines are highly reliable. In the rare instance that a part is required, we leverage a network of over 1,000 technicians from our equipment supply brand to ensure prompt service.\n\nAdditionally, our licensees benefit from our 24/7 customer service, available at no extra cost. We operate a hotline and a support ticket system that your customers can access around the clock, minimizing your operational responsibilities and allowing you to focus on marketing your unit."
+      }
+     ]
+    },
+    {
+     "label": "Exploring PizzaForno",
+     "max": null,
+     "key": "faq.pizzaforno",
+     "type": "list",
+     "fixed": false,
+     "fields": [
+      {
+       "key": "q",
+       "label": "Question",
+       "type": "text",
+       "max": 100
+      },
+      {
+       "key": "a",
+       "label": "Answer",
+       "type": "paras",
+       "max": null
+      }
+     ],
+     "min": 1,
+     "maxItems": null,
+     "default": [
+      {
+       "q": "What's the difference between running PizzaForno and PFX?",
+       "a": "Both use the same automated kiosks. With PizzaForno, you operate under an established consumer brand. With PFX, the kiosk is white-labelled, so it carries your brand instead."
+      },
+      {
+       "q": "Why choose an established brand like PizzaForno?",
+       "a": "PizzaForno is already a name customers recognise, so your kiosk starts with built-in familiarity rather than building awareness from scratch.\n\nYou can buy your pizzas from us, which means you don't need your own recipes or kitchen to get started."
+      },
+      {
+       "q": "Why choose a white-label kiosk with PFX instead?",
+       "a": "If you already have a pizzeria or a brand people love, PFX lets you extend it. Your name, your recipes and your pricing stay front and centre, and every sale builds your brand rather than someone else's."
+      },
+      {
+       "q": "Do I have to make my own pizzas?",
+       "a": "No. With PizzaForno, you can buy your pizzas from us. With PFX, you can use your own recipes, or source your pizzas from us or any supplier you choose."
+      },
+      {
+       "q": "Which option is right for me?",
+       "a": "If you want a recognised brand and a simpler start, PizzaForno is a strong fit. If you want full control of your brand, menu and pricing, PFX is built for you. Not sure yet? Talk to us and we'll help you decide.\n\n[Explore PizzaForno](https://pizzaforno.com/)"
       }
      ]
     }

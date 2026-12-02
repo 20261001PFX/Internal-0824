@@ -19,9 +19,15 @@
       .then(function (r) { if (!r.ok) throw new Error('no live schema'); return r.json(); })
       .catch(function () { return fetch('content-schema.json').then(function (r) { return r.json(); }); });
   }
-  function open() {
+  // open('faq') is the FAQs section: the same editor, showing only the FAQ page.
+  var only = null;
+  function open(target) {
     app = window.PFXApp; sb = app.sb; esc = app.esc; SITE = app.SITE;
     if (!wired) wire();
+    only = target || null;
+    if (only) pageId = only; else if (pageId === 'faq') pageId = 'home';
+    $('wsTitle').textContent = only === 'faq' ? 'FAQs' : 'Website';
+    $('wsTabs').hidden = !!only;
     say('');
     $('wsForm').innerHTML = '<div class="empty">Loading…</div>';
     Promise.all([loadSchema(), sb.from('site_content').select('*')]).then(function (r) {
@@ -34,6 +40,10 @@
 
   function showPage(id) {
     pageId = id; changed = false;
+    if (!page()) {
+      $('wsForm').innerHTML = '<div class="empty">This page isn\'t on the website yet. Push the latest website changes, then try again.</div>';
+      return;
+    }
     var saved = (rows[id] && rows[id].draft) || {};
     values = {};
     page().entries.forEach(function (e) { values[e.key] = clone(e.key in saved ? saved[e.key] : e.default); });
@@ -60,11 +70,12 @@
   /* ---------- form ---------- */
   function fieldHtml(id, label, type, value, max) {
     value = value == null ? '' : String(value);
-    var long = type === 'rich' || (max && max > 100) || value.length > 90;
+    var long = type === 'rich' || type === 'paras' || (max && max > 100) || value.length > 90;
     var input = long
       ? '<textarea id="' + id + '" data-max="' + (max || '') + '">' + esc(value) + '</textarea>'
       : '<input type="text" id="' + id + '" data-max="' + (max || '') + '" value="' + esc(value) + '">';
-    var hint = type === 'rich' ? '<div class="hint">To add a link, write [the words](/page) or [the words](https://site.com).</div>'
+    var hint = type === 'paras' ? '<div class="hint">Leave a blank line between paragraphs. To add a link, write [the words](/page) or [the words](https://site.com). A link on a line of its own shows as an arrow link.</div>'
+      : type === 'rich' ? '<div class="hint">To add a link, write [the words](/page) or [the words](https://site.com).</div>'
       : type === 'link' ? '<div class="hint">A page like /contact, or a full web address.</div>' : '';
     return '<div class="field"><label for="' + id + '">' + esc(label) + '</label>' + input + hint + '<div class="counter"></div></div>';
   }
